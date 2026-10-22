@@ -31,8 +31,9 @@ function preload(src: string) {
 }
 
 function useImage(src: string): AssetState {
-  const [state, setState] = useState<AssetState>("loading");
+  const [state, setState] = useState<AssetState>(src ? "loading" : "missing");
   useEffect(() => {
+    if (!src) return;
     let cancel = false;
     const img = new Image();
     img.onload = () => {

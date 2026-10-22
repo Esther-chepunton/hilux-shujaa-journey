@@ -140,7 +140,7 @@ function dimensionRows(input: {
       id: "payload",
       label: "Payload",
       value: input.payload,
-      caution: payloadCaution,
+      ...(input.payload === VERIFY ? {} : { caution: payloadCaution }),
     },
     { id: "towing", label: "Towing capacity", value: input.towing },
     { id: "seats", label: "Seats", value: input.seats },

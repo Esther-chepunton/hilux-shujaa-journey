@@ -45,8 +45,8 @@ export const heroLogo: HeroAsset = {
 };
 
 export const heroDust = {
-  back: { src: "/images/shujaa/dust.png", label: "dust.png" },
-  front: { src: "/images/shujaa/dust-front.png", label: "dust-front.png" },
+  back: { src: "", label: "dust.png" },
+  front: { src: "", label: "dust-front.png" },
 } as const;
 
 const defaultPlate: HeroAsset = {
