@@ -1,56 +1,25 @@
 import type { Metadata } from "next";
-import {
-  Anton,
-  Barlow,
-  Barlow_Condensed,
-  Bebas_Neue,
-  Geist,
-  Instrument_Serif,
-  Racing_Sans_One,
-} from "next/font/google";
+import { Anton, Barlow, Barlow_Condensed } from "next/font/google";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const sans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-});
-
-const display = Instrument_Serif({
+/* Two families: a heavy condensed display face for the road, and Barlow for reading. */
+const display = Anton({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-instrument",
+  variable: "--font-display",
 });
 
-const bebas = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bebas",
-});
-
-const racing = Racing_Sans_One({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-racing",
-});
-
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-anton",
-});
-
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-barlow",
-});
-
-const barlowCondensed = Barlow_Condensed({
+const text = Barlow({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-barlow-condensed",
+  variable: "--font-text",
+});
+
+const condensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-condensed",
 });
 
 const metadataBase = new URL(
@@ -77,7 +46,7 @@ export const metadata: Metadata = {
         url: "/images/herobakground.jpg",
         width: 1376,
         height: 768,
-        alt: "Concept illustration of a Hilux on a dirt road for an independent Korava Group campaign.",
+        alt: "Concept illustration of a Hilux on a dirt road at dawn, for a Korava Group campaign concept.",
       },
     ],
   },
@@ -85,12 +54,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${sans.variable} ${display.variable} ${bebas.variable} ${racing.variable} ${anton.variable} ${barlow.variable} ${barlowCondensed.variable} h-full antialiased`}
-    >
-      <body className="min-h-full">
+    <html lang="en" className={`${display.variable} ${text.variable} ${condensed.variable}`}>
+      <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>

@@ -39,11 +39,6 @@ export const heroClosing = {
   button: "See everything about the Hilux",
 } as const;
 
-export const heroLogo: HeroAsset = {
-  src: "/logo-toyota-hilux.svg",
-  label: "logo-toyota-hilux.svg",
-};
-
 export const heroDust = {
   back: { src: "", label: "dust.png" },
   front: { src: "", label: "dust-front.png" },
@@ -67,7 +62,7 @@ export const heroDefault: HeroScene = {
   id: "default",
   label: "The Shujaa",
   enquiry: "",
-  carAlt: "Concept illustration of a Toyota Hilux, front three-quarter view. Not an official product photograph.",
+  carAlt: "Concept illustration of a Hilux, front three-quarter view.",
   lede: "Every shujaa has somewhere to be. Early mornings, rough roads, big plans. Choose your journey and see how the Hilux fits it.",
   panel: null,
   bg: defaultPlate,

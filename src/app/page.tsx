@@ -1,15 +1,21 @@
-import { FuelEstimate } from "@/components/FuelEstimate";
-import { Hero } from "@/components/Hero";
-import { HiluxDetails } from "@/components/HiluxDetails";
-import { OwnershipClose } from "@/components/OwnershipClose";
+import { Arrival } from "@/components/Arrival";
+import { Finale } from "@/components/Finale";
+import { FuelRoad } from "@/components/FuelRoad";
+import { GradePicker } from "@/components/GradePicker";
+import { Journeys } from "@/components/Journeys";
+import { TopBar } from "@/components/TopBar";
 
 export default function Home() {
   return (
-    <main id="main">
-      <Hero />
-      <HiluxDetails />
-      <FuelEstimate />
-      <OwnershipClose />
-    </main>
+    <>
+      <TopBar />
+      <main id="main">
+        <Arrival />
+        <Journeys />
+        <GradePicker />
+        <FuelRoad />
+        <Finale />
+      </main>
+    </>
   );
 }

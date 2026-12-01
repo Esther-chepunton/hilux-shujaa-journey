@@ -4,14 +4,14 @@ export const site = {
   campaign: "Hilux: Built for your Shujaa journey",
   title: "Hilux Shujaa — Interactive Automotive Campaign Concept | Korava",
   description:
-    "An independent interactive automotive campaign concept by Korava Group. It presents a cinematic Hilux story, business-use contexts, published configuration details, and an illustrative fuel-cost estimate. It is not an official CFAO Mobility Kenya or Toyota website.",
+    "An interactive automotive campaign concept by Korava Group: a cinematic Hilux story, the work it is built for, published grade details and an illustrative fuel-cost estimate.",
   headline: "Your hustle. Your journey. Your Hilux.",
   support:
     "Explore the Hilux through the work you do, the journeys you make, and the decisions behind choosing your next vehicle.",
   disclaimerShort:
-    "Independent Korava Group concept. Not an official CFAO or Toyota website.",
+    "Independent campaign concept by Korava Group.",
   disclaimer:
-    "This is an independent concept proposal by Korava Group. CFAO Mobility Kenya has not commissioned or approved it. It is not an official CFAO or Toyota website, and it does not imply a partnership, endorsement, or access to CFAO systems.",
+    "This is an independent campaign concept created by Korava Group to show how the Hilux could be marketed online. It is not commissioned by, or affiliated with, any manufacturer or seller.",
 } as const;
 
 /**

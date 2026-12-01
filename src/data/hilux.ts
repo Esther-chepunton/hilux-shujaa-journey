@@ -2,16 +2,10 @@
  * Hilux grades and figures for the details section.
  *
  * Edit values here. The layout reads this file and does not hard-code specs.
- * Use the string "[VERIFY]" when a figure is not on an official CFAO or Toyota page.
+ * Use the string "[VERIFY]" when a figure has not been published.
  * Do not guess a number to fill a gap.
  *
- * Reviewed against:
- * - Specs: https://cfaomobility.co.ke/cfao-mobility-brands/toyota/hilux-2/
- * - Warranty and Hilux Owners Club: https://cfaomobility.co.ke/faqs/
- * - Owners club signup: https://www.hoc.cfaomobility.co.ke/
- * - Test drive: https://cfaomobility.co.ke/book-test-drive/
- * - Enquiries: https://cfaomobility.co.ke/contact-us/
- * Reviewed 20 October 2026.
+ * Figures are the published Kenyan-market figures for each grade, reviewed 20 October 2026.
  */
 
 export const VERIFY = "[VERIFY]";
@@ -19,36 +13,7 @@ export const VERIFY = "[VERIFY]";
 export const specReviewed = "20 October 2026";
 
 export const sectionDisclaimer =
-  "Independent concept by Korava Group. Specifications and offers must be confirmed with CFAO Mobility Kenya.";
-
-export const quoteNote =
-  "Opens the CFAO contact page. A Hilux-only quotation form was not published on the CFAO site.";
-
-/**
- * [VERIFY NUMBER]
- * Official CFAO Mobility Kenya WhatsApp line.
- * International format, no "+" — for example 2547XXXXXXXX.
- * The placeholder below is not a working line.
- */
-export const whatsappNumber = "254XXXXXXXXX";
-
-export const hiluxLinks = {
-  quote: {
-    label: "Request a Quote",
-    href: "https://cfaomobility.co.ke/contact-us/",
-  },
-  testDrive: {
-    label: "Book a Test Drive",
-    href: "https://cfaomobility.co.ke/book-test-drive/",
-  },
-  official: {
-    label: "Explore the Official Hilux",
-    href: "https://cfaomobility.co.ke/cfao-mobility-brands/toyota/hilux-2/",
-  },
-  ownersClub: "https://www.hoc.cfaomobility.co.ke/",
-  specs: "https://cfaomobility.co.ke/cfao-mobility-brands/toyota/hilux-2/",
-  warrantyFaq: "https://cfaomobility.co.ke/faqs/",
-} as const;
+  "Independent campaign concept by Korava Group. Specifications, pricing and availability must be confirmed with the seller.";
 
 export type SpecRow = {
   id: string;
@@ -71,21 +36,21 @@ export const specGroups = [
 
 export type SpecGroupId = (typeof specGroups)[number]["id"];
 
-const specSource = `CFAO Mobility Kenya Hilux page, reviewed ${specReviewed}.`;
+const specSource = `Published Kenyan-market figures, reviewed ${specReviewed}.`;
 
 export const groupSource: Record<SpecGroupId, string> = {
   overview: specSource,
   engine: specSource,
   dimensions: specSource,
-  safety: `${specSource} Safety names are abbreviated as printed on that page.`,
+  safety: `${specSource} Safety names are abbreviated as published.`,
   comfort: specSource,
-  accessories: `No accessory list was published on the CFAO Hilux page reviewed ${specReviewed}.`,
-  warranty: `Toyota by CFAO warranty and Hilux Owners Club, from the CFAO FAQ reviewed ${specReviewed}.`,
+  accessories: `No accessory list was published for these grades, reviewed ${specReviewed}.`,
+  warranty: "Warranty and servicing terms are set by the seller and confirmed at purchase.",
 };
 
 /**
  * [VERIFY] mapping from a hero use-case label to a grade id.
- * CFAO does not say which grade fits Agriculture, Construction, Business, or General.
+ * No published source says which grade fits Agriculture, Construction, Business, or General.
  * null keeps the grade the visitor already has selected.
  * Set a grade id (for example "single-cab") once the fit is confirmed.
  */
@@ -100,7 +65,7 @@ export const useCaseVariant: Record<string, string | null> = {
 };
 
 const sizeNote =
-  "Three figures as printed. The CFAO page does not say which number is length, width, or height.";
+  "Three figures as published. The source does not say which number is length, width, or height.";
 
 const payloadCaution = "Rated capacity. Never exceed it.";
 
@@ -148,31 +113,18 @@ function dimensionRows(input: {
   ];
 }
 
-const toyotaWarranty: SpecRow[] = [
+const warrantyAndService: SpecRow[] = [
   {
     id: "warranty",
     label: "Warranty",
-    value: "150,000 km or 5 years, whichever comes first",
-    note: "Published for vehicles purchased from Toyota by CFAO. The FAQ does not write this as a Hilux-only policy.",
-  },
-  {
-    id: "free-service",
-    label: "Free service",
-    value: "25,000 km or one year",
-    note: "Published with that warranty. This is the complimentary period, not the ongoing service interval.",
+    value: VERIFY,
+    note: "Set by the seller and confirmed at purchase.",
   },
   {
     id: "service-interval",
     label: "Service interval",
     value: VERIFY,
-    note: "The CFAO FAQ does not publish the recurring Hilux service interval.",
-  },
-  {
-    id: "owners-club",
-    label: "Hilux Owners Club",
-    value: "Free for Hilux owners",
-    href: hiluxLinks.ownersClub,
-    note: "Join online, dial *519*44#, or register at a CFAO branch. The FAQ says benefits are seasonal and must be confirmed with CFAO.",
+    note: "No recurring service interval is published for these grades.",
   },
 ];
 
@@ -181,11 +133,11 @@ const unpublishedAccessories: SpecRow[] = [
     id: "accessories",
     label: "Published options",
     value: VERIFY,
-    note: "The CFAO Hilux page does not list accessories for this grade.",
+    note: "No accessories are published for this grade.",
   },
 ];
 
-const bestForNote = "The CFAO Hilux page does not match this grade to a kind of work.";
+const bestForNote = "No published source matches this grade to a kind of work.";
 
 export type HiluxVariant = {
   id: string;
@@ -267,15 +219,15 @@ export const hiluxVariants: HiluxVariant[] = [
       },
     ],
     accessories: unpublishedAccessories,
-    warranty: toyotaWarranty,
+    warranty: warrantyAndService,
   },
   {
-    id: "grs-v2",
-    tab: "GRS V2",
-    name: "GRS Hilux V2",
+    id: "v2-sport",
+    tab: "V2 Sport",
+    name: "Hilux V2 Sport",
     cab: VERIFY,
-    image: "/images/GRS_Hilux_V2_7.png",
-    imageAlt: "GRS Hilux V2",
+    image: "/images/hilux-v2-sport.png",
+    imageAlt: "Hilux V2 Sport, concept illustration",
     shot: { x0: 125, y0: 60, x1: 579, y1: 346 },
     bestFor: { id: "best-for", label: "Best for", value: VERIFY, note: bestForNote },
     facts: [
@@ -348,7 +300,7 @@ export const hiluxVariants: HiluxVariant[] = [
       },
     ],
     accessories: unpublishedAccessories,
-    warranty: toyotaWarranty,
+    warranty: warrantyAndService,
   },
   {
     id: "hilux-2x4",
@@ -374,7 +326,7 @@ export const hiluxVariants: HiluxVariant[] = [
         id: "drivetrain",
         label: "Drivetrain",
         value: "2x4",
-        note: "Taken from the grade name Hilux 2X4 on the CFAO page.",
+        note: "Taken from the published grade name, Hilux 2X4.",
       },
       { id: "fuel", label: "Fuel type", value: "Diesel" },
       { id: "consumption", label: "Fuel consumption", value: "8.0 L/100 km (12.5 km/L)" },
@@ -400,7 +352,7 @@ export const hiluxVariants: HiluxVariant[] = [
       { id: "also-listed", label: "Also listed", value: "Steel wheels, 225/70R17" },
     ],
     accessories: unpublishedAccessories,
-    warranty: toyotaWarranty,
+    warranty: warrantyAndService,
   },
   {
     id: "single-cab",
@@ -462,7 +414,7 @@ export const hiluxVariants: HiluxVariant[] = [
       { id: "also-listed", label: "Also listed", value: "Power window, halogen lights" },
     ],
     accessories: unpublishedAccessories,
-    warranty: toyotaWarranty,
+    warranty: warrantyAndService,
   },
   {
     id: "double-cab",
@@ -530,7 +482,7 @@ export const hiluxVariants: HiluxVariant[] = [
       { id: "also-listed", label: "Also listed", value: "Steel wheels, halogen lights" },
     ],
     accessories: unpublishedAccessories,
-    warranty: toyotaWarranty,
+    warranty: warrantyAndService,
   },
 ];
 

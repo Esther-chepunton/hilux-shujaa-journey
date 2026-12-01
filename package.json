@@ -2,7 +2,7 @@
   "name": "hilux-shujaa",
   "version": "0.1.0",
   "private": true,
-  "description": "Independent Korava Group interactive campaign concept for the Toyota Hilux.",
+  "description": "Korava Group interactive campaign concept for the Hilux.",
   "engines": {
     "node": ">=20.9.0"
   },

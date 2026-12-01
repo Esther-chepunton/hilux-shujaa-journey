@@ -4,9 +4,9 @@ import { sectionDisclaimer } from "@/data/hilux";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Enquiry notice — Hilux Shujaa",
+  title: "About this concept — Hilux Shujaa",
   description:
-    "Contact details for this Hilux concept have not been authorised. This page explains what the prototype can and cannot do.",
+    "The Hilux Shujaa site is a Korava Group campaign concept. This page explains what its enquiry buttons would do in a live campaign.",
 };
 
 export default function NoticePage() {
@@ -14,20 +14,25 @@ export default function NoticePage() {
     <main id="main" className="notice">
       <article className="notice-card">
         <p className="notice-kicker">Korava Group</p>
-        <h1>Contact details are not available</h1>
+        <h1>This is a campaign concept</h1>
         <p>
-          WhatsApp, a quotation, and a test drive are not connected from this concept. The phone
-          numbers and enquiry addresses prepared for those buttons have not been authorised, so
-          they are not shown here and these actions do not open a chat, a form, or a dealer line.
+          Hilux Shujaa was created by Korava Group to show how the Hilux could be marketed online:
+          a story first, then the facts, then a clear next step.
         </p>
-        <h2>What to know before you enquire</h2>
+        <h2 id="quote">Request a quote</h2>
+        <p>
+          In a live campaign this button opens the seller&rsquo;s quotation form, already filled in
+          with the journey and grade chosen on the page, so nobody has to explain themselves twice.
+        </p>
+        <h2 id="test-drive">Book a test drive</h2>
+        <p>
+          In a live campaign this opens a test-drive booking for the nearest branch, with the same
+          choices carried across.
+        </p>
+        <h2>Before you rely on any figure</h2>
         <p>{site.disclaimer}</p>
         <p>{sectionDisclaimer}</p>
-        <p>
-          Pricing, availability, a quotation, and a test drive have to be confirmed with CFAO
-          Mobility Kenya through a channel they authorise. This prototype does not collect personal
-          information.
-        </p>
+        <p>This concept does not collect personal information.</p>
         <Link className="btn btn-ink notice-back" href="/#know">
           Back to the Hilux
         </Link>
